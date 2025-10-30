@@ -1,0 +1,90 @@
+raw_variable_name,description
+b01001_001,Total population (validation field)
+b25032_001,Total housing units (validation field)
+b11003_001,Total families
+b11003_010,Male householder with own children under 18 years and no spouse present
+b11003_016,Female householder with own children under 18 years and no spouse present
+b15003_001,Total population 25 years and over
+b15003_002,No schooling completed
+b15003_003,Nursery school
+b15003_004,Kindergarten
+b15003_005,1st grade
+b15003_006,2nd grade
+b15003_007,3rd grade
+b15003_008,4th grade
+b15003_009,5th grade
+b15003_010,6th grade
+b15003_011,7th grade
+b15003_012,8th grade
+b15003_013,9th grade
+b15003_014,10th grade
+b15003_015,11th grade
+b15003_016,12th grade no diploma
+b15003_017,Regular high school diploma
+b15003_018,GED or alternative credential
+b15003_019,Some college less than 1 year
+b15003_020,Some college 1 or more years no degree
+b15003_021,Associate's degree
+b15003_022,Bachelor's degree
+b15003_023,Master's degree
+b15003_024,Professional school degree
+b15003_025,Doctorate degree
+b17010_001,Total families for poverty status
+b17010_002,Income in the past 12 months below poverty level
+b19001_001,Total households for income distribution
+b19001_002,Household income less than $10000
+b19001_003,Household income $10000 to $14999
+b19001_004,Household income $15000 to $19999
+b19001_005,Household income $20000 to $24999
+b19001_006,Household income $25000 to $29999
+b19001_007,Household income $30000 to $34999
+b19001_008,Household income $35000 to $39999
+b19001_009,Household income $40000 to $44999
+b19001_010,Household income $45000 to $49999
+b19001_011,Household income $50000 to $59999
+b19001_012,Household income $60000 to $74999
+b19001_013,Household income $75000 to $99999
+b19001_014,Household income $100000 to $124999
+b19001_015,Household income $125000 to $149999
+b19001_016,Household income $150000 to $199999
+b19001_017,Household income $200000 or more
+b19013_001,Median household income in the past 12 months (in inflation-adjusted dollars)
+b23025_002,Population in labor force
+b23025_005,Unemployed population
+b25003_001,Total occupied housing units for tenure
+b25003_002,Owner occupied housing units
+b25003_003,Renter occupied housing units
+b25014_001,Total occupied housing units for occupants per room
+b25014_005,Owner occupied 1.01 to 1.50 occupants per room
+b25014_006,Owner occupied 1.51 to 2.00 occupants per room
+b25014_007,Owner occupied 2.01 or more occupants per room
+b25014_010,Renter occupied 1.00 or less occupants per room
+b25014_011,Renter occupied 1.01 to 1.50 occupants per room
+b25014_012,Renter occupied 1.51 to 2.00 occupants per room
+b25014_013,Renter occupied 2.01 or more occupants per room
+b25044_001,Total occupied housing units for vehicles available
+b25044_003,Owner occupied no vehicle available
+b25044_010,Renter occupied no vehicle available
+b25047_001,Total housing units for plumbing facilities
+b25047_003,Housing units lacking complete plumbing facilities
+b25064_001,Median gross rent (dollars)
+b25077_001,Median home value (dollars)
+b25088_002,Median selected monthly owner costs for housing units with a mortgage (dollars)
+b27010_001,Total civilian noninstitutionalized population for health insurance coverage
+b27010_017,No health insurance coverage under 19 years
+b27010_033,No health insurance coverage 19 to 34 years
+b27010_050,No health insurance coverage 35 to 64 years
+b27010_066,No health insurance coverage 65 years and over
+b28002_001,Total households for internet subscription
+b28002_003,Households with dial-up Internet subscription alone
+b28002_013,Households with no Internet access
+c17002_001,Total population for whom poverty status is determined
+c17002_002,Population with income to poverty ratio under 0.50
+c17002_003,Population with income to poverty ratio 0.50 to 0.99
+c17002_004,Population with income to poverty ratio 1.00 to 1.24
+c17002_005,Population with income to poverty ratio 1.25 to 1.49
+c24010_001,Total civilian employed population 16 years and over
+c24010_003,Male management business science and arts occupations
+c24010_027,Male sales and office occupations
+c24010_039,Female management business science and arts occupations
+c24010_063,Female sales and office occupations

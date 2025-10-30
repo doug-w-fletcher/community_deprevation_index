@@ -1,0 +1,12 @@
+---
+format: gfm
+---
+# Community Deprivation Index
+This repository recreates the Community Deprivation Index (CDI) proposed used in CMS's [Tranforming Episode Accountability Model](https://www.cms.gov/priorities/innovation/innovation-models/team-model) (**TEAM**) Demonstration. 
+
+#### Session Info
+```{r}
+sessioninfo::package_info()
+```
+
+
