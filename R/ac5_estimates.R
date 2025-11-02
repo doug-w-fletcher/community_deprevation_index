@@ -1,4 +1,4 @@
-get_acs_values <- function(db) {
+get_acs_values <- function(db, years = c(2018, 2019, 2020, 2021, 2022, 2023)) {
   conn <- duckdb::dbConnect(duckdb::duckdb(db))
   on.exit(duckdb::dbDisconnect(conn, shutdown = TRUE))
 
@@ -12,7 +12,7 @@ get_acs_values <- function(db) {
     pull(state_code)
 
   download_index <- expand_grid(
-    year = c(2018, 2019, 2020, 2021, 2022, 2023),
+    year = years,
     geography = c("blockgroup", "tract", "county", "state"),
     state_fips = state_fips
   )

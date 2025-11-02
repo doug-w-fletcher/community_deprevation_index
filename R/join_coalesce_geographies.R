@@ -3,10 +3,11 @@ join_geographic_levels <- function(
   blockgroup_estimates,
   tract_estimates,
   county_estimates,
-  state_estimates
+  state_estimates,
+  output_table = "all_geographies_coalesced"
 ) {
   conn <- duckdb::dbConnect(duckdb::duckdb(db))
-  on.exit(duckdb::dbDisconnect(conn, shutdown = TRUE))
+  on.exit(try(duckdb::dbDisconnect(conn, shutdown = TRUE), silent = TRUE))
 
   dat_joined_estimates <- tbl(conn, blockgroup_estimates) |>
     rename(blockgroup_geoid = geoid) |>
@@ -23,19 +24,22 @@ join_geographic_levels <- function(
     left_join(
       tbl(conn, county_estimates) |>
         rename_with(~ paste0(., ".county"), !geoid),
-      by = join_by(county_geoid == geoid, year),
+      by = join_by(county_geoid == geoid, year == year.county),
       suffix = c("", ".county")
     ) |>
     left_join(
       tbl(conn, state_estimates) |>
         rename_with(~ paste0(., ".state"), !geoid),
-      by = join_by(state_geoid == geoid, year),
+      by = join_by(state_geoid == geoid, year == year.state),
       suffix = c("", ".state")
     ) |>
-    select(!c(tract_geoid, county_geoid, state_geoid))
+    relocate(year, blockgroup_geoid, tract_geoid, county_geoid, state_geoid)
 
   dat_joined_estimates |>
-    compute(I("all_geographies"), temporary = FALSE)
+    compute(I("all_geographies"), temporary = FALSE, overwrite = TRUE)
+
+  # Return Table String name
+  "all_geographies"
 }
 
 coalesce_geographic_levels <- function(db, joined_data) {
@@ -44,7 +48,11 @@ coalesce_geographic_levels <- function(db, joined_data) {
 
   dat_coalesced <- tbl(conn, joined_data) |>
     transmute(
-      geoid = blockgroup_geoid,
+      year = year,
+      blockgroup_geoid = blockgroup_geoid,
+      tract_geoid = tract_geoid,
+      county_geoid = county_geoid,
+      state_geoid = state_geoid,
       perc_below_150_poverty = coalesce(
         perc_below_150_poverty.blockgroup,
         perc_below_150_poverty.tract,
@@ -153,6 +161,14 @@ coalesce_geographic_levels <- function(db, joined_data) {
         median_household_income.county,
         median_household_income.state
       )
-    ) |>
-    compute("all_geographies_coalesced", temporary = FALSE)
+    )
+
+  compute(
+    dat_coalesced,
+    "all_geographies_coalesced",
+    temporary = FALSE,
+    overwrite = TRUE
+  )
+
+  message(paste(output_table, "was successfully created."))
 }

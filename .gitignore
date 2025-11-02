@@ -41,3 +41,4 @@ vignettes/*.pdf
 
 *.duckdb
 .DS_Store
+*.wal

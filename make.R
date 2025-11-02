@@ -18,15 +18,15 @@ suppressPackageStartupMessages({
 # ----------------------------------------------------------------------------------------------- #
 `%notin%` <- Negate(`%in%`)
 
-
 # ----------------------------------------------------------------------------------------------- #
 # Helper Functions
 # -----------------------------------------------------------------------------------------------
 
 db = here::here("data", "acs5_raw.duckdb")
+# con <- dbConnect(duckdb(db))
 
-# -- Only run this if intending to; this will download and overwrite values
-# -- in the target database
+# Only run this if intending to; this will download and overwrite values
+# in the target database and takes a while to run
 if (FALSE) {
   get_acs_values(db = db)
 }
@@ -41,5 +41,7 @@ join_geographic_levels(
   blockgroup_estimates = "blockgroup_transformed",
   tract_estimates = "tract_transformed",
   county_estimates = "county_transformed",
-  state_estimates = "state_transformed"
+  state_estimates = "state_transformed",
 )
+
+coalesce_geographic_levels(db = db, "all_geographies")

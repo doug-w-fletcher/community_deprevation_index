@@ -7,7 +7,6 @@ transform_estimates <- function(db, geography) {
     mutate(across(!geoid, ~ na_if(., 0))) |>
     transmute(
       geoid = geoid,
-
       # Component 1: 12 years or less of education, no diploma, %
       perc_12yrs_or_less_no_diploma = (b15003_002_estimate +
         b15003_003_estimate +
@@ -77,6 +76,7 @@ transform_estimates <- function(db, geography) {
 
       # Component 10: Median household income ($)
       median_household_income = b19013_001_estimate,
+      median_household_income_moe = b19013_001_moe,
 
       # Component 11: Median gross rent ($)
       median_gross_rent = b25064_001_estimate,

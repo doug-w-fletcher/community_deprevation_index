@@ -1,25 +1,25 @@
-vars_pca <- c(
-  "perc_12yrs_or_less_no_diploma",
-  "perc_16plus_yrs_schooling",
-  "perc_white_collar",
-  "perc_families_below_poverty",
-  "perc_crowding",
-  "perc_no_highspeed_internet",
-  "perc_no_vehicle",
-  "perc_incomplete_plumbing",
-  "income_disparity",
-  "median_household_income",
-  "median_gross_rent",
-  "median_home_value",
-  "median_monthly_mortgage",
-  "perc_one_parent_households",
-  "perc_owner_occupied",
-  "perc_below_150_poverty",
-  "perc_unemployed",
-  "perc_uninsured"
-)
-
 run_pca_analysis <- function(pca_ready_data, vars_pca) {
+  vars_pca <- c(
+    "perc_12yrs_or_less_no_diploma",
+    "perc_16plus_yrs_schooling",
+    "perc_white_collar",
+    "perc_families_below_poverty",
+    "perc_crowding",
+    "perc_no_highspeed_internet",
+    "perc_no_vehicle",
+    "perc_incomplete_plumbing",
+    "income_disparity",
+    "median_household_income",
+    "median_gross_rent",
+    "median_home_value",
+    "median_monthly_mortgage",
+    "perc_one_parent_households",
+    "perc_owner_occupied",
+    "perc_below_150_poverty",
+    "perc_unemployed",
+    "perc_uninsured"
+  )
+
   pca_recipe <- recipe(~., data = pca_ready_data) |>
     step_rm(geoid) |>
     step_impute_median(all_numeric_predictors()) |>
